@@ -111,10 +111,8 @@ public class DecimalToDeciBinary {
 
     private void initBaseCase() {
         decimalToNumDigitsToCount.add(Collections.singletonMap(0, 1L));
-        final Map<Integer, Long> numDigitsToRelPosForZero = new HashMap<>();
-        numDigitsToRelPosForZero.put(0, 1L);
         decimalToEndingIndex.add(1L);
-        decimalToNumDigitsToEndingRelPos.add(numDigitsToRelPosForZero);
+        decimalToNumDigitsToEndingRelPos.add(Collections.singletonMap(0, 1L));
         totalGenerated++;
     }
 
