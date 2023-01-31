@@ -6,8 +6,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.NavigableMap;
-import java.util.TreeMap;
 import java.util.stream.IntStream;
 
 /**
@@ -27,14 +25,12 @@ public class DecimalToDeciBinary {
     private final long deciBinariesNeeded;
     private final List<Map<Integer, Long>> decimalToNumDigitsToCount;
     private final List<Long> decimalToEndingIndex;
-    private final List<NavigableMap<Long, Integer>> decimalToEndingRelPosToNumDigits; // might be removed
     private final List<Map<Integer, Long>> decimalToNumDigitsToEndingRelPos;
     private long totalGenerated = 0;
 
     DecimalToDeciBinary(final long deciBinariesNeeded) {
         this.deciBinariesNeeded = deciBinariesNeeded;
         decimalToNumDigitsToCount = new ArrayList<>(MAX_NUM_DECIMALS);
-        decimalToEndingRelPosToNumDigits = new ArrayList<>(MAX_NUM_DECIMALS);
         decimalToNumDigitsToEndingRelPos = new ArrayList<>(MAX_NUM_DECIMALS);
         decimalToEndingIndex = new ArrayList<>(MAX_NUM_DECIMALS);
         generateDeciBinaries();
@@ -86,30 +82,6 @@ public class DecimalToDeciBinary {
                                                .orElse(0L);
     }
 
-    long getNumDeciBsWithMaxDigitsSlowly(final int decimal, final int maxDigitsAllowed) {
-        final NavigableMap<Long, Integer> endingRelPosToNumDigits = decimalToEndingRelPosToNumDigits.get(decimal);
-        final int minDigits = endingRelPosToNumDigits.firstEntry().getValue();
-        if (minDigits > maxDigitsAllowed) {
-            return 0L; // return 0 if all deciBinary have greater than maxDigitsAllowed
-        }
-        //noinspection OptionalGetWithoutIsPresent, explicitly checked up
-        return endingRelPosToNumDigits.entrySet().stream()
-                                      .filter(e -> e.getValue() <= maxDigitsAllowed) // filter on num digits
-                                      .mapToLong(Map.Entry::getKey) // map to Rel Pos
-                                      .max()
-                                      .getAsLong();
-    }
-
-    int getNumDigits(final int decimal, final long relPos) {
-        assert relPos > 0;
-        final NavigableMap<Long, Integer> endingRelPosToNumDigits = decimalToEndingRelPosToNumDigits.get(decimal);
-        final Map.Entry<Long, Integer> ceilingEntry = endingRelPosToNumDigits.ceilingEntry(relPos);
-        if (ceilingEntry == null) {
-            return -1;
-        }
-        return ceilingEntry.getValue();
-    }
-
     int getNumDigitsSlowly(final int decimal, final long relPos) {
         assert relPos > 0;
         final Map<Integer, Long> numDigitsToEndingRelPos = decimalToNumDigitsToEndingRelPos.get(decimal);
@@ -139,12 +111,9 @@ public class DecimalToDeciBinary {
 
     private void initBaseCase() {
         decimalToNumDigitsToCount.add(Collections.singletonMap(0, 1L));
-        final TreeMap<Long, Integer> relPosToNumDigitsForZero = new TreeMap<>();
-        final TreeMap<Integer, Long> numDigitsToRelPosForZero = new TreeMap<>();
-        relPosToNumDigitsForZero.put(1L, 0);
+        final Map<Integer, Long> numDigitsToRelPosForZero = new HashMap<>();
         numDigitsToRelPosForZero.put(0, 1L);
         decimalToEndingIndex.add(1L);
-        decimalToEndingRelPosToNumDigits.add(relPosToNumDigitsForZero);
         decimalToNumDigitsToEndingRelPos.add(numDigitsToRelPosForZero);
         totalGenerated++;
     }
@@ -160,7 +129,6 @@ public class DecimalToDeciBinary {
 
     private void generateDeciBinariesFor(final int decimal) {
         final int[] allowedNumDigits = getAllowedNumDigits(decimal);
-//        final NavigableMap<Long, Integer> relPosToNumDigits = new TreeMap<>();
         final Map<Integer, Long> numDigitsToRelPos = new HashMap<>(CAPACITY_OF_MAP_KEYED_ON_NUM_DIGITS);
         final Map<Integer, Long> numDigitsToCount = new HashMap<>(CAPACITY_OF_MAP_KEYED_ON_NUM_DIGITS);
         long relPos = 0L;
@@ -168,7 +136,6 @@ public class DecimalToDeciBinary {
             final long numDeciBinaries = computeNumDeciBinaries(decimal, numDigits);
             if (numDeciBinaries != 0) {
                 relPos += numDeciBinaries;
-//                relPosToNumDigits.put(relPos, numDigits);
                 numDigitsToRelPos.put(numDigits, relPos);
                 numDigitsToCount.put(numDigits, numDeciBinaries);
                 totalGenerated += numDeciBinaries;
@@ -176,7 +143,6 @@ public class DecimalToDeciBinary {
         }
         decimalToNumDigitsToCount.add(numDigitsToCount);
         decimalToEndingIndex.add(totalGenerated);
-//        decimalToEndingRelPosToNumDigits.put(decimal, relPosToNumDigits);
         decimalToNumDigitsToEndingRelPos.add(numDigitsToRelPos);
     }
 
