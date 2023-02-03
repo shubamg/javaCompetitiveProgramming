@@ -36,4 +36,13 @@ public class _1851SolverTest {
         Assert.assertEquals(-1L, solver.getSizeOfSmallestIntervalContaining(locationBeforeInterval));
     }
 
+    @Test
+    public void test2Intervals() {
+        final _1851Solver solver = new _1851Solver(2);
+        solver.addInterval(2L, 4L);
+        solver.addInterval(6L, 9L);
+        Assert.assertEquals(3L, solver.getSizeOfSmallestIntervalContaining(4L));
+        Assert.assertEquals(-1L, solver.getSizeOfSmallestIntervalContaining(5L));
+        Assert.assertEquals(4L, solver.getSizeOfSmallestIntervalContaining(6L));
+    }
 }
