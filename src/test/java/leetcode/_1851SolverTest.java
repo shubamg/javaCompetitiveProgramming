@@ -19,6 +19,7 @@ public class _1851SolverTest {
         final long endIncl = 4L;
         solver.addInterval(startIncl, endIncl);
         final long length = _1851Solver.getLength(startIncl, endIncl);
+
         final List<_1851Solver.Point> points = solver.getPoints();
         Assert.assertEquals(2, points.size());
 
@@ -38,6 +39,12 @@ public class _1851SolverTest {
         Assert.assertEquals(1L, solver.getSizeOfSmallestIntervalContaining(locationInsideInterval));
         final long locationBeforeInterval = 1L;
         Assert.assertEquals(-1L, solver.getSizeOfSmallestIntervalContaining(locationBeforeInterval));
+    }
+
+    @Test
+    public void lengthCalculation() {
+        Assert.assertEquals(1L, _1851Solver.getLength(1L, 1L));
+        Assert.assertEquals(2L, _1851Solver.getLength(1L, 2L));
     }
 
     @Test
