@@ -1,6 +1,7 @@
 package leetcode;
 
-import java.util.Collection;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Created by Shubham Gupta
@@ -9,11 +10,31 @@ import java.util.Collection;
 // 1851. Minimum Interval to Include Each Query
 public class _1851Solver {
 
-    void addInterval(final long startIncl, final long endIncl) {
+    private final List<Point> points;
 
+    _1851Solver(final int numIntervals) {
+        points = new ArrayList<>(2 * numIntervals);
     }
 
-    public Collection<Object> getPoints() {
-        return null;
+    void addInterval(final long startIncl, final long endIncl) {
+        points.add(new Point(startIncl));
+        points.add(new Point(endIncl));
+    }
+
+    public List<Point> getPoints() {
+        return points;
+    }
+
+
+    static class Point {
+        private final long location;
+
+        Point(final long location) {
+            this.location = location;
+        }
+
+        long getLocation() {
+            return location;
+        }
     }
 }
