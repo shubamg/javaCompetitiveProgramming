@@ -1,6 +1,7 @@
 package leetcode;
 
 
+import com.google.common.collect.Lists;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -21,17 +22,15 @@ public class _1851SolverTest {
         final long startIncl = 2L;
         final long endIncl = 4L;
         solver.addInterval(startIncl, endIncl);
-        final long length = _1851Solver.getLength(startIncl, endIncl);
 
         final List<_1851Solver.Point> points = solver.getPoints();
-        Assert.assertEquals(2, points.size());
 
-        final _1851Solver.Point startPoint = points.get(0);
-        Assert.assertEquals(new _1851Solver.Point(startIncl, length, START), startPoint);
-
-        final _1851Solver.Point endPoint = points.get(1);
+        final long length = _1851Solver.getLength(startIncl, endIncl);
         final long endExcl = endIncl + 1L;
-        Assert.assertEquals(new _1851Solver.Point(endExcl, length, END), endPoint);
+        final _1851Solver.Point startPoint = new _1851Solver.Point(startIncl, length, START);
+        final _1851Solver.Point endPoint = new _1851Solver.Point(endExcl, length, END);
+        final List<_1851Solver.Point> expectedPoints = Lists.newArrayList(startPoint, endPoint);
+        Assert.assertEquals(expectedPoints, points);
     }
 
     @Test
