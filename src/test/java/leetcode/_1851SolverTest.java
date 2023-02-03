@@ -15,15 +15,19 @@ public class _1851SolverTest {
     @Test
     public void checkIntervalAddition() {
         final _1851Solver solver = new _1851Solver(1);
-        solver.addInterval(2L, 3L);
+        final long startIncl = 2L;
+        final long endIncl = 4L;
+        solver.addInterval(startIncl, endIncl);
+        final long length = _1851Solver.getLength(startIncl, endIncl);
         final List<_1851Solver.Point> points = solver.getPoints();
         Assert.assertEquals(2, points.size());
 
         final _1851Solver.Point startPoint = points.get(0);
-        Assert.assertEquals(new _1851Solver.Point(2L), startPoint);
+        Assert.assertEquals(new _1851Solver.Point(startIncl, length), startPoint);
 
         final _1851Solver.Point endPoint = points.get(1);
-        Assert.assertEquals(new _1851Solver.Point(3L), endPoint);
+        final long endExcl = endIncl + 1L;
+        Assert.assertEquals(new _1851Solver.Point(endExcl, length), endPoint);
     }
 
     @Test
