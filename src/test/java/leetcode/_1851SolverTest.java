@@ -20,10 +20,10 @@ public class _1851SolverTest {
         Assert.assertEquals(2, points.size());
 
         final _1851Solver.Point startPoint = points.get(0);
-        Assert.assertEquals(2L, startPoint.getLocation());
+        Assert.assertEquals(new _1851Solver.Point(2L), startPoint);
 
         final _1851Solver.Point endPoint = points.get(1);
-        Assert.assertEquals(3L, endPoint.getLocation());
+        Assert.assertEquals(new _1851Solver.Point(3L), endPoint);
     }
 
 }

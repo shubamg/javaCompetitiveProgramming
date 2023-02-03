@@ -36,5 +36,24 @@ public class _1851Solver {
         long getLocation() {
             return location;
         }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            final Point point = (Point) o;
+
+            return location == point.location;
+        }
+
+        @Override
+        public int hashCode() {
+            return (int) (location ^ (location >>> 32));
+        }
     }
 }
