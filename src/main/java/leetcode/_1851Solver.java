@@ -33,10 +33,6 @@ public class _1851Solver {
             this.location = location;
         }
 
-        long getLocation() {
-            return location;
-        }
-
         @Override
         public boolean equals(final Object o) {
             if (this == o) {
