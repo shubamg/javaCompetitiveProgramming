@@ -25,6 +25,15 @@ public class _1851Solver {
         return points;
     }
 
+    long getSizeOfSmallestIntervalContaining(final long location) {
+        final Point startPoint = points.get(0);
+        final Point endPoint = points.get(1);
+        if (location < startPoint.location || endPoint.location < location) {
+            return -1L;
+        }
+        return 1L;
+    }
+
 
     static class Point {
         private final long location;
