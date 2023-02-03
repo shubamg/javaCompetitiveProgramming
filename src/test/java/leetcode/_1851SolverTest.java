@@ -17,7 +17,7 @@ public class _1851SolverTest {
 
     @Test
     public void checkIntervalAddition() {
-        final _1851Solver solver = new _1851Solver(1);
+        final _1851Solver solver = new _1851Solver();
         final long startIncl = 2L;
         final long endIncl = 4L;
         solver.addInterval(startIncl, endIncl);
@@ -36,7 +36,7 @@ public class _1851SolverTest {
 
     @Test
     public void testSmallestInterval() {
-        final _1851Solver solver = new _1851Solver(1);
+        final _1851Solver solver = new _1851Solver();
         final long locationInsideInterval = 2L;
         solver.addInterval(locationInsideInterval, locationInsideInterval);
         solver.preProcess();
@@ -53,7 +53,7 @@ public class _1851SolverTest {
 
     @Test
     public void test2Intervals() {
-        final _1851Solver solver = new _1851Solver(2);
+        final _1851Solver solver = new _1851Solver();
         solver.addInterval(2L, 4L);
         solver.addInterval(6L, 9L);
         solver.preProcess();
