@@ -162,6 +162,15 @@ public class _1851Solver {
         long getLength() {
             return this.length;
         }
+
+        @Override
+        public String toString() {
+            return "Interval{" +
+                    "startInclusive=" + startInclusive +
+                    ", endExclusive=" + endExclusive +
+                    ", length=" + length +
+                    '}';
+        }
     }
 
     enum Type {
