@@ -60,4 +60,17 @@ public class _1851SolverTest {
         Assert.assertEquals(-1L, solver.getSizeOfSmallestIntervalContaining(5L));
         Assert.assertEquals(4L, solver.getSizeOfSmallestIntervalContaining(6L));
     }
+
+    @Test
+    public void intervalCreation() {
+        final long startInclusive = 2L;
+        final long endExclusive = 3L;
+        final _1851Solver.Interval interval = new _1851Solver.Interval(startInclusive, endExclusive);
+        final long length = endExclusive - startInclusive;
+        final _1851Solver.Point startPoint = new _1851Solver.Point(startInclusive, length, START);
+        final _1851Solver.Point endPoint = new _1851Solver.Point(endExclusive, length, END);
+        Assert.assertEquals(startPoint, interval.getStartPoint());
+        Assert.assertEquals(endPoint, interval.getEndPoint());
+        Assert.assertEquals(length, interval.getLength());
+    }
 }

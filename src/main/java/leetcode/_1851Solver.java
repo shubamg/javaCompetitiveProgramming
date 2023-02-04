@@ -140,6 +140,30 @@ public class _1851Solver {
         }
     }
 
+    static class Interval {
+        private final long startInclusive;
+        private final long endExclusive;
+        private final long length;
+
+        Interval(final long startInclusive, final long endExclusive) {
+            this.startInclusive = startInclusive;
+            this.endExclusive = endExclusive;
+            this.length = endExclusive - startInclusive;
+        }
+
+        Point getStartPoint() {
+            return new Point(startInclusive, length, Type.START);
+        }
+
+        Point getEndPoint() {
+            return new Point(endExclusive, length, Type.END);
+        }
+
+        long getLength() {
+            return this.length;
+        }
+    }
+
     enum Type {
         START,
         END
