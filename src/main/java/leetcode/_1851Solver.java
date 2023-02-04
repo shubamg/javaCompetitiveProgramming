@@ -31,11 +31,10 @@ public class _1851Solver {
     }
 
     void addInterval(final long startIncl, final long endIncl) {
-        final long length = getLength(startIncl, endIncl);
-        final Point startPoint = new Point(startIncl, length, Type.START);
-        addPoint(startPoint);
-        final Point endPoint = new Point(endIncl + 1L, length, Type.END);
-        addPoint(endPoint);
+        final long endExclusive = endIncl + 1L;
+        final Interval interval = new Interval(startIncl, endExclusive);
+        addPoint(interval.getStartPoint());
+        addPoint(interval.getEndPoint());
     }
 
     List<Point> getPoints() {
@@ -148,7 +147,11 @@ public class _1851Solver {
         Interval(final long startInclusive, final long endExclusive) {
             this.startInclusive = startInclusive;
             this.endExclusive = endExclusive;
-            this.length = endExclusive - startInclusive;
+            this.length = calculateLength(startInclusive, endExclusive);
+        }
+
+        private long calculateLength(final long startInclusive, final long endExclusive) {
+            return endExclusive - startInclusive;
         }
 
         Point getStartPoint() {
