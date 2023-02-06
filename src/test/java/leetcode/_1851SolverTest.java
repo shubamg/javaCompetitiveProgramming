@@ -3,10 +3,12 @@ package leetcode;
 
 import com.google.common.collect.Lists;
 import org.junit.Assert;
+import org.junit.Before;
 import org.junit.Test;
 
 import java.util.List;
 
+import static leetcode._1851Solver.MIN_LENGTH_OUTSIDE_ANY_INTERVAL;
 import static leetcode._1851Solver.Type.END;
 import static leetcode._1851Solver.Type.START;
 
@@ -15,6 +17,13 @@ import static leetcode._1851Solver.Type.START;
  * on 03 Feb 2023.
  */
 public class _1851SolverTest {
+
+    private _1851Solver solver;
+
+    @Before
+    public void setup() {
+        solver = new _1851Solver();
+    }
 
     @Test
     public void intervalLengthCalculation() {
@@ -27,7 +36,9 @@ public class _1851SolverTest {
     public void intervalCreation() {
         final long startInclusive = 2L;
         final long endExclusive = 3L;
+
         final _1851Solver.Interval interval = new _1851Solver.Interval(startInclusive, endExclusive);
+
         final long length = endExclusive - startInclusive;
         final _1851Solver.Point startPoint = new _1851Solver.Point(startInclusive, length, START);
         final _1851Solver.Point endPoint = new _1851Solver.Point(endExclusive, length, END);
@@ -38,7 +49,6 @@ public class _1851SolverTest {
 
     @Test
     public void checkIntervalAddition() {
-        final _1851Solver solver = new _1851Solver();
         final long startIncl = 2L;
         final long endIncl = 4L;
         final _1851Solver.Interval interval = _1851Solver.createIntervalBothInclusive(startIncl, endIncl);
@@ -64,20 +74,26 @@ public class _1851SolverTest {
 
         Assert.assertEquals(pointInterval.getLength(), solver.getSizeOfSmallestIntervalContaining(intervalLocation));
         final long locationBeforeInterval = intervalLocation - 1L;
-        Assert.assertEquals(-1L, solver.getSizeOfSmallestIntervalContaining(locationBeforeInterval));
+        assertNoIntervalContains(locationBeforeInterval);
+        assertNoIntervalContains(_1851Solver.getExclusiveEnd(intervalLocation));
     }
 
     @Test
     public void testDisjointIntervals() {
         final _1851Solver solver = new _1851Solver();
         final _1851Solver.Interval interval1 = _1851Solver.createIntervalBothInclusive(2L, 4L);
+        final _1851Solver.Interval interval2 = _1851Solver.createIntervalBothInclusive(6L, 9L);
+
         solver.addInterval(interval1);
-        final _1851Solver.Interval interval = _1851Solver.createIntervalBothInclusive(6L, 9L);
-        solver.addInterval(interval);
+        solver.addInterval(interval2);
         solver.preProcess();
-        Assert.assertEquals(3L, solver.getSizeOfSmallestIntervalContaining(4L));
-        Assert.assertEquals(-1L, solver.getSizeOfSmallestIntervalContaining(5L));
-        Assert.assertEquals(4L, solver.getSizeOfSmallestIntervalContaining(6L));
+
+        final long locationInInterval1 = 4L;
+        Assert.assertEquals(interval1.getLength(), solver.getSizeOfSmallestIntervalContaining(locationInInterval1));
+        final long locationWithoutInterval = 5L;
+        assertNoIntervalContains(locationWithoutInterval);
+        final long locationInInterval2 = 6L;
+        Assert.assertEquals(interval2.getLength(), solver.getSizeOfSmallestIntervalContaining(locationInInterval2));
     }
 
     @Test
@@ -85,20 +101,27 @@ public class _1851SolverTest {
         final _1851Solver solver = new _1851Solver();
         final long startOfFirstInterval = 2L;
         final long endInclFirstInterval = 4L;
-        final _1851Solver.Interval
-                interval1 = _1851Solver.createIntervalBothInclusive(startOfFirstInterval, endInclFirstInterval);
-        solver.addInterval(interval1);
-        final long startInclSecondInterval = endInclFirstInterval + 1L;
+        final long boundaryLocation = _1851Solver.getExclusiveEnd(endInclFirstInterval);
         final long endInclSecondInterval = 15L;
         final _1851Solver.Interval
-                interval2 = _1851Solver.createIntervalBothInclusive(startInclSecondInterval, endInclSecondInterval);
+                interval1 = _1851Solver.createIntervalBothInclusive(startOfFirstInterval, endInclFirstInterval);
+        final _1851Solver.Interval
+                interval2 = _1851Solver.createIntervalBothInclusive(boundaryLocation, endInclSecondInterval);
+
+        solver.addInterval(interval1);
         solver.addInterval(interval2);
         solver.preProcess();
-        final long locationInFirstInterval = endInclFirstInterval;
+
+        final long locationInFirstInterval = 4L;
         Assert.assertEquals(interval1.getLength(), solver.getSizeOfSmallestIntervalContaining(locationInFirstInterval));
-        final long locationAtBoundary = startInclSecondInterval;
-        Assert.assertEquals(interval2.getLength(), solver.getSizeOfSmallestIntervalContaining(locationAtBoundary));
+        Assert.assertEquals(interval2.getLength(), solver.getSizeOfSmallestIntervalContaining(boundaryLocation));
         final long locationInSecondInterval = 6L;
         Assert.assertEquals(interval2.getLength(), solver.getSizeOfSmallestIntervalContaining(locationInSecondInterval));
+    }
+
+    private void assertNoIntervalContains(final long locationWithoutInterval) {
+        Assert.assertEquals(
+                MIN_LENGTH_OUTSIDE_ANY_INTERVAL,
+                solver.getSizeOfSmallestIntervalContaining(locationWithoutInterval));
     }
 }

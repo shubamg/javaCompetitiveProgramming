@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 public class _1851Solver {
 
     private static final long MIN_LOCATION = 1L;
-    private static final long MIN_LENGTH_OUTSIDE_ANY_INTERVAL = -1L;
+    static final long MIN_LENGTH_OUTSIDE_ANY_INTERVAL = -1L;
     private final SortedMap<Long, Set<Point>> locationToPoints;
     private final PriorityQueue<Long> lengths;
     private final NavigableMap<Long, Long> locationToMinLength;
