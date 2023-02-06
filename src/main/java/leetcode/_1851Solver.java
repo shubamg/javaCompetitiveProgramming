@@ -30,9 +30,12 @@ public class _1851Solver {
         locationToMinLength = new TreeMap<>();
     }
 
-    void addInterval(final long startIncl, final long endIncl) {
+    static Interval createInterval(final long startIncl, final long endIncl) {
         final long endExclusive = endIncl + 1L;
-        final Interval interval = new Interval(startIncl, endExclusive);
+        return new Interval(startIncl, endExclusive);
+    }
+
+    void addInterval(final Interval interval) {
         addPoint(interval.getStartPoint());
         addPoint(interval.getEndPoint());
     }
@@ -52,10 +55,6 @@ public class _1851Solver {
 
     private void addPoint(final Point point) {
         locationToPoints.computeIfAbsent(point.getLocation(), k -> new HashSet<>()).add(point);
-    }
-
-    static long getLength(final long startIncl, final long endIncl) {
-        return endIncl - startIncl + 1L;
     }
 
     private void processLocation(final long location, final Set<Point> points) {
