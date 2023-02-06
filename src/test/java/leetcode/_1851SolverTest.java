@@ -21,7 +21,7 @@ public class _1851SolverTest {
         final _1851Solver solver = new _1851Solver();
         final long startIncl = 2L;
         final long endIncl = 4L;
-        final _1851Solver.Interval interval = _1851Solver.createInterval(startIncl, endIncl);
+        final _1851Solver.Interval interval = _1851Solver.createIntervalBothInclusive(startIncl, endIncl);
 
         solver.addInterval(interval);
 
@@ -37,7 +37,7 @@ public class _1851SolverTest {
         final _1851Solver solver = new _1851Solver();
         final long intervalLocation = 2L;
         final _1851Solver.Interval
-                pointInterval = _1851Solver.createInterval(intervalLocation, intervalLocation);
+                pointInterval = _1851Solver.createIntervalBothInclusive(intervalLocation, intervalLocation);
 
         solver.addInterval(pointInterval);
         solver.preProcess();
@@ -56,9 +56,9 @@ public class _1851SolverTest {
     @Test
     public void test2Intervals() {
         final _1851Solver solver = new _1851Solver();
-        final _1851Solver.Interval interval1 = _1851Solver.createInterval(2L, 4L);
+        final _1851Solver.Interval interval1 = _1851Solver.createIntervalBothInclusive(2L, 4L);
         solver.addInterval(interval1);
-        final _1851Solver.Interval interval = _1851Solver.createInterval(6L, 9L);
+        final _1851Solver.Interval interval = _1851Solver.createIntervalBothInclusive(6L, 9L);
         solver.addInterval(interval);
         solver.preProcess();
         Assert.assertEquals(3L, solver.getSizeOfSmallestIntervalContaining(4L));
@@ -85,12 +85,12 @@ public class _1851SolverTest {
         final long startOfFirstInterval = 2L;
         final long endInclFirstInterval = 4L;
         final _1851Solver.Interval
-                interval1 = _1851Solver.createInterval(startOfFirstInterval, endInclFirstInterval);
+                interval1 = _1851Solver.createIntervalBothInclusive(startOfFirstInterval, endInclFirstInterval);
         solver.addInterval(interval1);
         final long startInclSecondInterval = endInclFirstInterval + 1L;
         final long endInclSecondInterval = 15L;
         final _1851Solver.Interval
-                interval = _1851Solver.createInterval(startInclSecondInterval, endInclSecondInterval);
+                interval = _1851Solver.createIntervalBothInclusive(startInclSecondInterval, endInclSecondInterval);
         solver.addInterval(interval);
         solver.preProcess();
         final long locationInFirstInterval = endInclFirstInterval;

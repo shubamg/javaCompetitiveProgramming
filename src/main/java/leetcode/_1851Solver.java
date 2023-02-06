@@ -30,9 +30,13 @@ public class _1851Solver {
         locationToMinLength = new TreeMap<>();
     }
 
-    static Interval createInterval(final long startIncl, final long endIncl) {
-        final long endExclusive = endIncl + 1L;
+    static Interval createIntervalBothInclusive(final long startIncl, final long endIncl) {
+        final long endExclusive = getExclusiveEnd(endIncl);
         return new Interval(startIncl, endExclusive);
+    }
+
+    static long getExclusiveEnd(final long endIncl) {
+        return endIncl + 1L;
     }
 
     void addInterval(final Interval interval) {
