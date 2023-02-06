@@ -49,7 +49,8 @@ public class _1851Solver {
     }
 
     void preProcess() {
-        locationToMinLength.put(MIN_LOCATION, MIN_LENGTH_OUTSIDE_ANY_INTERVAL);
+        final long locationBeforeMinLocation = MIN_LOCATION - 1L;
+        locationToMinLength.put(locationBeforeMinLocation, MIN_LENGTH_OUTSIDE_ANY_INTERVAL);
         locationToPoints.forEach(this::processLocation);
     }
 

@@ -26,6 +26,14 @@ public class _1851SolverTest {
     }
 
     @Test
+    public void noIntervals() {
+        solver.preProcess();
+
+        final long someLocation = 1L;
+        assertNoIntervalContains(someLocation);
+    }
+
+    @Test
     public void intervalLengthCalculation() {
         Assert.assertEquals(0L, new _1851Solver.Interval(1L, 1L).getLength());
         Assert.assertEquals(1L, new _1851Solver.Interval(1L, 2L).getLength());
