@@ -63,12 +63,12 @@ public class _1851Solver {
 
     private void processLocation(final long location, final Set<Point> points) {
         points.forEach(this::processPoint);
-        final long minLengthAtLocation = lengths.isEmpty() ? MIN_LENGTH_OUTSIDE_ANY_INTERVAL : -lengths.peek();
+        final long minLengthAtLocation = lengths.isEmpty() ? MIN_LENGTH_OUTSIDE_ANY_INTERVAL : lengths.peek();
         locationToMinLength.put(location, minLengthAtLocation);
     }
 
     private void processPoint(final Point point) {
-        final long negativeLength = -point.getLength();
+        final long negativeLength = point.getLength();
         if (point.getType() == Type.START) {
             lengths.add(negativeLength);
         } else {

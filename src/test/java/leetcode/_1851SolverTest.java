@@ -64,7 +64,6 @@ public class _1851SolverTest {
 
     @Test
     public void pointInterval() {
-        final _1851Solver solver = new _1851Solver();
         final long intervalLocation = 2L;
         final _1851Solver.Interval
                 pointInterval = _1851Solver.createIntervalBothInclusive(intervalLocation, intervalLocation);
@@ -72,7 +71,7 @@ public class _1851SolverTest {
         solver.addInterval(pointInterval);
         solver.preProcess();
 
-        Assert.assertEquals(pointInterval.getLength(), solver.getSizeOfSmallestIntervalContaining(intervalLocation));
+        assertSizeOfEnclosingInterval(intervalLocation, pointInterval.getLength());
         final long locationBeforeInterval = intervalLocation - 1L;
         assertNoIntervalContains(locationBeforeInterval);
         assertNoIntervalContains(_1851Solver.getExclusiveEnd(intervalLocation));
@@ -80,7 +79,6 @@ public class _1851SolverTest {
 
     @Test
     public void testDisjointIntervals() {
-        final _1851Solver solver = new _1851Solver();
         final _1851Solver.Interval interval1 = _1851Solver.createIntervalBothInclusive(2L, 4L);
         final _1851Solver.Interval interval2 = _1851Solver.createIntervalBothInclusive(6L, 9L);
 
@@ -89,39 +87,51 @@ public class _1851SolverTest {
         solver.preProcess();
 
         final long locationInInterval1 = 4L;
-        Assert.assertEquals(interval1.getLength(), solver.getSizeOfSmallestIntervalContaining(locationInInterval1));
+        assertSizeOfEnclosingInterval(locationInInterval1, interval1.getLength());
         final long locationWithoutInterval = 5L;
         assertNoIntervalContains(locationWithoutInterval);
         final long locationInInterval2 = 6L;
-        Assert.assertEquals(interval2.getLength(), solver.getSizeOfSmallestIntervalContaining(locationInInterval2));
+        assertSizeOfEnclosingInterval(locationInInterval2, interval2.getLength());
     }
 
     @Test
     public void testTouchingIntervals() {
-        final _1851Solver solver = new _1851Solver();
-        final long startOfFirstInterval = 2L;
         final long endInclFirstInterval = 4L;
+        final _1851Solver.Interval
+                interval1 = _1851Solver.createIntervalBothInclusive(2L, endInclFirstInterval);
         final long boundaryLocation = _1851Solver.getExclusiveEnd(endInclFirstInterval);
-        final long endInclSecondInterval = 15L;
         final _1851Solver.Interval
-                interval1 = _1851Solver.createIntervalBothInclusive(startOfFirstInterval, endInclFirstInterval);
-        final _1851Solver.Interval
-                interval2 = _1851Solver.createIntervalBothInclusive(boundaryLocation, endInclSecondInterval);
+                interval2 = _1851Solver.createIntervalBothInclusive(boundaryLocation, 15L);
 
         solver.addInterval(interval1);
         solver.addInterval(interval2);
         solver.preProcess();
 
-        final long locationInFirstInterval = 4L;
-        Assert.assertEquals(interval1.getLength(), solver.getSizeOfSmallestIntervalContaining(locationInFirstInterval));
-        Assert.assertEquals(interval2.getLength(), solver.getSizeOfSmallestIntervalContaining(boundaryLocation));
-        final long locationInSecondInterval = 6L;
-        Assert.assertEquals(interval2.getLength(), solver.getSizeOfSmallestIntervalContaining(locationInSecondInterval));
+        final long lengthOfInterval2 = interval2.getLength();
+        assertSizeOfEnclosingInterval(boundaryLocation, lengthOfInterval2);
+    }
+
+    @Test
+    public void intersectingIntervals() {
+        final _1851Solver.Interval longerInterval = _1851Solver.createIntervalBothInclusive(2L, 4L);
+        final _1851Solver.Interval shorterInterval = _1851Solver.createIntervalBothInclusive(3L, 3L);
+
+        solver.addInterval(longerInterval);
+        solver.addInterval(shorterInterval);
+        solver.preProcess();
+
+        final long locationInBothIntervals = 3L;
+        final long locationOnlyInLongInterval = 4L;
+
+        assertSizeOfEnclosingInterval(locationInBothIntervals, shorterInterval.getLength());
+        assertSizeOfEnclosingInterval(locationOnlyInLongInterval, longerInterval.getLength());
     }
 
     private void assertNoIntervalContains(final long locationWithoutInterval) {
-        Assert.assertEquals(
-                MIN_LENGTH_OUTSIDE_ANY_INTERVAL,
-                solver.getSizeOfSmallestIntervalContaining(locationWithoutInterval));
+        assertSizeOfEnclosingInterval(locationWithoutInterval, MIN_LENGTH_OUTSIDE_ANY_INTERVAL);
+    }
+
+    private void assertSizeOfEnclosingInterval(final long location, final long expectedLength) {
+        Assert.assertEquals(expectedLength, solver.getSizeOfSmallestIntervalContaining(location));
     }
 }
