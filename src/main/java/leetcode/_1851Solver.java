@@ -69,11 +69,11 @@ public class _1851Solver {
     }
 
     private void processPoint(final Point point) {
-        final long negativeLength = point.getLength();
+        final long intervalLength = point.getLength();
         if (point.getType() == Type.START) {
-            lengths.add(negativeLength);
+            lengths.add(intervalLength);
         } else {
-            lengths.remove(negativeLength);
+            lengths.remove(intervalLength);
         }
     }
 
