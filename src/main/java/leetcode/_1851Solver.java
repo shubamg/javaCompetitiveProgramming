@@ -1,6 +1,8 @@
 package leetcode;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -22,12 +24,14 @@ public class _1851Solver {
     static final long MIN_LENGTH_OUTSIDE_ANY_INTERVAL = -1L;
     private final SortedMap<Long, Set<Point>> locationToPoints;
     private final PriorityQueue<Long> lengths;
-    private final NavigableMap<Long, Long> locationToMinLength;
+    private final NavigableMap<Long, Long> locationToMinLengthMap;
+    private final List<MinLengthAtLocation> locationToMinLength;
 
     _1851Solver() {
         locationToPoints = new TreeMap<>();
         lengths = new PriorityQueue<>();
-        locationToMinLength = new TreeMap<>();
+        locationToMinLengthMap = new TreeMap<>();
+        locationToMinLength = new ArrayList<>();
     }
 
     static Interval createIntervalBothInclusive(final long startIncl, final long endIncl) {
@@ -50,12 +54,13 @@ public class _1851Solver {
 
     void preProcess() {
         final long locationBeforeMinLocation = MIN_LOCATION - 1L;
-        locationToMinLength.put(locationBeforeMinLocation, MIN_LENGTH_OUTSIDE_ANY_INTERVAL);
+        putLocationAndMinLength(locationBeforeMinLocation, MIN_LENGTH_OUTSIDE_ANY_INTERVAL);
         locationToPoints.forEach(this::processLocation);
     }
 
     long getSizeOfSmallestIntervalContaining(final long location) {
-        return locationToMinLength.floorEntry(location).getValue();
+        return locationToMinLengthMap.floorEntry(location).getValue();
+        final int floorIndex = getFloorIndex(locationToMinLength, location);
     }
 
     private void addPoint(final Point point) {
@@ -65,7 +70,21 @@ public class _1851Solver {
     private void processLocation(final long location, final Set<Point> points) {
         points.forEach(this::processPoint);
         final long minLengthAtLocation = lengths.isEmpty() ? MIN_LENGTH_OUTSIDE_ANY_INTERVAL : lengths.peek();
-        locationToMinLength.put(location, minLengthAtLocation);
+        putLocationAndMinLength(location, minLengthAtLocation);
+    }
+
+    private void putLocationAndMinLength(final long location, final long minLengthAtLocation) {
+        locationToMinLengthMap.put(location, minLengthAtLocation);
+        locationToMinLength.add(new MinLengthAtLocation(location, minLengthAtLocation));
+    }
+
+    static <T> int getFloorIndex(final List<? extends Comparable<? super T>> list, final T key) {
+        final int binSearchResult = Collections.binarySearch(list, key);
+        if (binSearchResult >= 0) {
+            return binSearchResult;
+        }
+        final int higherIndex = -binSearchResult - 1;
+        return higherIndex - 1;
     }
 
     private void processPoint(final Point point) {
@@ -183,5 +202,28 @@ public class _1851Solver {
     enum Type {
         START,
         END
+    }
+
+    private static class MinLengthAtLocation implements Comparable<MinLengthAtLocation> {
+        private final long location;
+        private final long minIntervalLength;
+
+        private MinLengthAtLocation(final long location, final long minIntervalLength) {
+            this.location = location;
+            this.minIntervalLength = minIntervalLength;
+        }
+
+        @Override
+        public String toString() {
+            return "MinLengthAtLocation{" +
+                    "location=" + location +
+                    ", minIntervalLength=" + minIntervalLength +
+                    '}';
+        }
+
+        @Override
+        public int compareTo(final MinLengthAtLocation that) {
+            return Comparator.<MinLengthAtLocation>comparingLong(p -> p.location).compare(this, that);
+        }
     }
 }
